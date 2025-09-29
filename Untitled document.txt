@@ -1,0 +1,366 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Ashes to Aion: Rhizomic Reiki Activation Level 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Esoteric Academic Punk (Indigo, Forest, Ochre, Wine, Charcoal) -->
+    <!-- Application Structure Plan: The non-linear, 'rhizomic' dashboard structure is maintained as it aligns perfectly with the brand's core philosophy of interconnected, non-hierarchical learning for neurodivergent minds. The user flow is self-directed, inviting exploration of core 'Activations' rather than following a rigid path. This structure fosters 'Authentic Differentiation' and 'Intellectual Rebellion' by empowering the student to create their own 'line of flight' through the material, which is crucial for moving beyond burnout. Key interactions involve clicking activation nodes to reveal content, interactive diagrams for embodied practice, and a self-directed progress chart framed as personal 'becoming.' -->
+    <!-- Visualization & Content Choices: 
+        - Course Modules -> Goal: Organize content as interconnected 'activations.' -> Viz/Method: Interactive card-based dashboard with brand motifs. -> Interaction: Click cards to navigate to sections. -> Justification: Supports rhizomic learning and Deleuzian concepts of non-linear growth.
+        - Reiki Precepts -> Goal: Reframe precepts as philosophical inquiries. -> Viz/Method: Click-to-reveal text blocks using brand lexicon. -> Interaction: Click a precept to expand its deeper, neurodivergent-focused interpretation. -> Justification: Transforms precepts from rules into 'rituals of resistance' and tools for 'becoming.'
+        - Self-Healing Hand Positions -> Goal: Teach hand placements as an intuitive, embodied practice. -> Viz/Method: Interactive diagram styled with brand colors. -> Interaction: Hover on body zones to see positions and philosophical context. -> Justification: Connects physical practice to the core concept of 'Embodied Liberation.'
+        - Progress Tracking -> Goal: Provide a non-pressuring visualization of the student's unique journey. -> Viz/Method: Donut Chart (Chart.js/Canvas) styled with the brand palette. -> Interaction: Users manually check off explored 'activations' to track their personal 'molecular shifts.' -> Justification: Aligns with 'Unfolding Potential,' framing progress as a personal process of 'becoming' rather than linear completion.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #111827; /* Charcoal/Gray-900 */
+            color: #D1D5DB; /* Gray-300 */
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            color: #FBBF24; /* Ochre/Amber-400 */
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            background-color: transparent;
+            border: 2px solid #4B5563; /* Gray-600 */
+            color: #D1D5DB; /* Gray-300 */
+        }
+        .nav-button.active, .nav-button:hover {
+            background-color: #78350F; /* Ochre/Amber-900 */
+            border-color: #FBBF24; /* Ochre/Amber-400 */
+            color: #FFFFFF;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .realm-card {
+            background-color: #1F2937; /* Gray-800 */
+            border: 2px solid #374151; /* Gray-700 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .realm-card:hover {
+            transform: translateY(-5px);
+            border-color: #FBBF24; /* Ochre/Amber-400 */
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: auto;
+            max-height: 400px;
+        }
+        .interactive-point {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background-color: rgba(120, 53, 15, 0.5); /* Ochre/Amber-900 transparent */
+            border: 2px solid #FBBF24; /* Ochre/Amber-400 */
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .interactive-point:hover {
+            background-color: rgba(251, 191, 36, 0.7); /* Ochre/Amber-400 transparent */
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight">From Ashes to Aion</h1>
+            <p class="mt-2 text-lg text-gray-400">A Slow, Deliberate Path to Becoming Beyond Burnout for the Neurodivergent Soul.</p>
+        </header>
+
+
+        <nav class="flex justify-center items-center flex-wrap gap-2 sm:gap-4 mb-12">
+            <button class="nav-button active" data-target="home">The Threshold</button>
+            <button class="nav-button" data-target="activations">The Activations</button>
+            <button class="nav-button" data-target="practices">Rituals of Resistance</button>
+            <button class="nav-button" data-target="progress">Your Becoming</button>
+        </nav>
+
+
+        <main>
+            <section id="home" class="content-section active">
+                <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-lg border-2 border-gray-700">
+                    <h2 class="text-3xl font-bold mb-4">Deterritorializing the Ash: An Introduction</h2>
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        Welcome. You stand at a threshold, moving from the stagnation of burnout ("ashes") into a continuous, ever-unfolding process of self-creation (the "Aion" of becoming). This is not a course in the traditional sense; it is an initiation. We leverage non-linear, "rhizomic" learning, designed for the cosmologies of neurodivergent minds. Forget performative wellness. Here, we engage in intellectual rebellion and embodied liberation.
+                    </p>
+                    <p class="text-gray-300 leading-relaxed">
+                        This space is a map of potential 'lines of flight' from exhaustion. Each concept is a node, each practice a ritual of resistance. Your journey is your own to chart. We will explore Usui's original spiritual path as a tool for decolonized intuition and self-healing, recognizing burnout not as an end, but as a liminal space from which new, vibrant becomings emerge.
+                    </p>
+                </div>
+            </section>
+
+
+            <section id="activations" class="content-section">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold">The Rhizome: Weekly Activations</h2>
+                    <p class="mt-2 text-gray-400 max-w-2xl mx-auto">Click any node to begin an activation. There is no prescribed sequence. Follow your resonance. Create your own line of flight.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="realm-card" onclick="toggleContent('what-is-reiki')">
+                        <h3 class="text-xl font-bold text-amber-400 mb-2">Unearthing Core Resonance</h3>
+                        <p class="text-gray-400">Reiki not as a technique, but as a universal current for molecular healing and a path of becoming.</p>
+                    </div>
+                    <div class="realm-card" onclick="toggleContent('precepts')">
+                        <h3 class="text-xl font-bold text-amber-400 mb-2">The Precepts as Flux</h3>
+                        <p class="text-gray-400">Engaging with the precepts as philosophical inquiries that cultivate an intentional inner landscape.</p>
+                    </div>
+                    <div class="realm-card" onclick="toggleContent('history')">
+                        <h3 class="text-xl font-bold text-amber-400 mb-2">Aion's Echo: The Lineage</h3>
+                        <p class="text-gray-400">Tracing the rhizomic journey of Reiki from Usui's quest for 'Anshin Ritsu Mei' to its modern flux.</p>
+                    </div>
+                </div>
+                <div id="realm-content-area" class="mt-8">
+                    <div id="what-is-reiki" class="hidden p-6 bg-gray-900 rounded-lg shadow-md">
+                        <h4 class="text-2xl font-semibold mb-3">The Nature of the Current</h4>
+                        <p class="mb-2"><strong>You are a Conduit, Not a Source:</strong> This is crucial for deterritorializing burnout. You are not expending your finite energy. You are opening a channel to the Aion of vital becoming—the universal life force. This is an act of receiving, not giving.</p>
+                        <p><strong>A Slow, Molecular Shift:</strong> We reject the "healing crisis" narrative. This path is one of slow, deliberate integration. It's about cultivating a stable, functional relationship with this energy to facilitate profound, lasting molecular shifts without system overload.</p>
+                    </div>
+                    <div id="precepts" class="hidden p-6 bg-gray-900 rounded-lg shadow-md">
+                        <h4 class="text-2xl font-semibold mb-3">Invitations to Becoming</h4>
+                        <ul class="space-y-3 text-gray-300">
+                           <li><strong>Just for Today, Do Not Anger:</strong> Observe anger as a signal for a boundary. It is a potent force for self-advocacy, a ritual of resistance against that which depletes you.</li>
+                           <li><strong>Just for Today, Do Not Worry:</strong> An anchor to the present moment, a tool for exiting the anxious feedback loops that fuel burnout.</li>
+                           <li><strong>Just for Today, Be Grateful:</strong> An act of rebellion against narratives of lack. It is a practice in recognizing the existing currents of support and vitality.</li>
+                           <li><strong>Just for Today, Do Your Work Honestly:</strong> This is a call to radical self-honesty in your inner work. It is the core of authentic differentiation.</li>
+                           <li><strong>Just for Today, Be Kind to Every Living Thing:</strong> This includes the complex, unfolding ecosystem of your own being. Self-kindness is a foundational act of care-based anarchism.</li>
+                        </ul>
+                    </div>
+                    <div id="history" class="hidden p-6 bg-gray-900 rounded-lg shadow-md">
+                         <h4 class="text-2xl font-semibold mb-3">Rhizomic Growth</h4>
+                         <p class="text-gray-300">The history of Reiki is not a straight line from a single root. It is a rhizome, branching and creating new connections as it moved from Usui's spiritual path to the treatment-focused models of the West. We honor its origins while embracing its constant flux and becoming. This course is another node in that network, weaving in new philosophical connections to enrich the practice.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="practices" class="content-section">
+                 <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold">Rituals of Resistance: Embodied Practices</h2>
+                    <p class="mt-2 text-gray-400 max-w-2xl mx-auto">These are not mere exercises; they are practices in becoming. Engage with them to cultivate your vital flux and enact your embodied liberation.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-lg border-2 border-gray-700">
+                        <h3 class="text-2xl font-bold mb-4">Foundational Activations</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-lg text-amber-400">Gassho Meditation</h4>
+                                <p class="text-sm text-gray-400">A practice to center your energy. This is not about emptying the mind, but focusing the current. A simple ritual to return to your core resonance.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-lg text-amber-400">Kenyoku Ho (Dry Bathing)</h4>
+                                <p class="text-sm text-gray-400">A technique for shedding energetic residue. A daily ritual of resistance against the energetic imprints of a demanding world. A way to maintain your energetic sovereignty.</p>
+                            </div>
+                             <div>
+                                <h4 class="font-semibold text-lg text-amber-400">Joshin Kokkyu Ho</h4>
+                                <p class="text-sm text-gray-400">The "Soul Cleansing Breathing Method." A practice to purify your spirit and expand your energetic field to infinity, dissolving the illusion of separation.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-lg border-2 border-gray-700">
+                        <h3 class="text-2xl font-bold mb-4 text-center">Intuitive Self-Treatment</h3>
+                        <div id="human-figure" class="relative w-full max-w-[250px] mx-auto h-[400px] bg-gray-700 rounded-full flex justify-center items-center">
+                            <span class="text-gray-500">Energetic Body</span>
+                            <div class="interactive-point" style="top: 10%; left: 42%;" data-info="Head & Third Eye: Calming the cognitive storm. Creating space for decolonized intuition to emerge beyond the noise of hyper-vigilance."></div>
+                            <div class="interactive-point" style="top: 25%; left: 42%;" data-info="Throat: Liberating the voice. Reclaiming the power to speak your truth and establish energetic boundaries."></div>
+                            <div class="interactive-point" style="top: 35%; left: 42%;" data-info="Heart: Processing grief, cultivating self-compassion. The center of your care-based anarchism."></div>
+                            <div class="interactive-point" style="top: 50%; left: 42%;" data-info="Solar Plexus: Rebuilding personal power and agency after the erosion of burnout. Your center of will."></div>
+                             <div class="interactive-point" style="top: 65%; left: 42%;" data-info="Sacral/Tanden: Connecting to the 'seat of our selves.' The reservoir of creative energy and the anchor for your becoming."></div>
+                             <div class="interactive-point" style="bottom: 10%; left: 42%;" data-info="Legs & Feet: Grounding your line of flight. Ensuring your journey of becoming is rooted and sustainable."></div>
+                        </div>
+                        <p id="position-info" class="text-center mt-4 text-gray-400 h-16">Hover over a point to explore its resonance.</p>
+                    </div>
+                </div>
+            </section>
+
+
+            <section id="progress" class="content-section">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold">Mapping Your Becoming</h2>
+                    <p class="mt-2 text-gray-400 max-w-2xl mx-auto">This is not a measure of completion, but a reflection of your unique, rhizomic journey. Acknowledge the activations you have engaged with to witness the unfolding of your own potential.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="progressChart"></canvas>
+                    </div>
+                    <div id="checklist" class="bg-gray-800 p-6 rounded-lg border-2 border-gray-700 space-y-3">
+                        <label class="flex items-center space-x-3 text-gray-300">
+                            <input type="checkbox" data-index="0" class="form-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-amber-500">
+                            <span>Activated: Core Resonance & The Current</span>
+                        </label>
+                        <label class="flex items-center space-x-3 text-gray-300">
+                            <input type="checkbox" data-index="1" class="form-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-amber-500">
+                            <span>Contemplated: The Precepts as Flux</span>
+                        </label>
+                        <label class="flex items-center space-x-3 text-gray-300">
+                            <input type="checkbox" data-index="2" class="form-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-amber-500">
+                            <span>Practiced: Rituals of Resistance</span>
+                        </label>
+                        <label class="flex items-center space-x-3 text-gray-300">
+                            <input type="checkbox" data-index="3" class="form-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-amber-500">
+                            <span>Embodied: Intuitive Self-Treatment</span>
+                        </label>
+                         <label class="flex items-center space-x-3 text-gray-300">
+                            <input type="checkbox" data-index="4" class="form-checkbox h-5 w-5 rounded bg-gray-700 border-gray-600 text-amber-500 focus:ring-amber-500">
+                            <span>Integrated: Aion's Echo</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="text-center mt-16">
+            <p class="text-gray-500">Embrace the flux. Cultivate your becoming.</p>
+        </footer>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let progressChart;
+            const checklist = document.getElementById('checklist');
+            const checkboxes = checklist.querySelectorAll('input[type="checkbox"]');
+            const progressStorageKey = 'aionReikiProgress_v1';
+
+
+            const setupUI = () => {
+                const navButtons = document.querySelectorAll('.nav-button');
+                const contentSections = document.querySelectorAll('.content-section');
+
+
+                navButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const targetId = button.dataset.target;
+                        navButtons.forEach(btn => btn.classList.remove('active'));
+                        button.classList.add('active');
+                        contentSections.forEach(section => {
+                            section.classList.toggle('active', section.id === targetId);
+                        });
+                    });
+                });
+
+
+                window.toggleContent = function(id) {
+                    const contentArea = document.getElementById('realm-content-area');
+                    const allContent = contentArea.querySelectorAll('div[id]');
+                    const targetContent = document.getElementById(id);
+                    allContent.forEach(div => {
+                        if (div.id !== id) div.classList.add('hidden');
+                    });
+                    targetContent.classList.toggle('hidden');
+                }
+
+
+                const interactivePoints = document.querySelectorAll('.interactive-point');
+                const positionInfo = document.getElementById('position-info');
+                const defaultInfoText = positionInfo.textContent;
+
+
+                interactivePoints.forEach(point => {
+                    point.addEventListener('mouseover', () => { positionInfo.textContent = point.dataset.info; });
+                    point.addEventListener('mouseout', () => { positionInfo.textContent = defaultInfoText; });
+                });
+            };
+
+
+            const setupChart = () => {
+                const ctx = document.getElementById('progressChart').getContext('2d');
+                progressChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Core Resonance', 'Precepts as Flux', 'Rituals', 'Self-Treatment', 'Integration'],
+                        datasets: [{
+                            label: 'Path of Becoming',
+                            data: [0, 0, 0, 0, 0],
+                            backgroundColor: ['#4B0082', '#006400', '#DAA520', '#800000', '#374151'],
+                            borderColor: '#111827',
+                            borderWidth: 4,
+                            hoverOffset: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#D1D5DB' }},
+                            tooltip: { enabled: false }
+                        }
+                    }
+                });
+            };
+
+
+            const updateUIWithProgress = (progressArray) => {
+                if (!progressChart || !checkboxes) return;
+                
+                checkboxes.forEach((checkbox, index) => {
+                    checkbox.checked = progressArray[index] || false;
+                });
+
+
+                progressChart.data.datasets[0].data = progressArray.map(p => p ? 1 : 0);
+                progressChart.update();
+            };
+            
+            const saveProgress = () => {
+                try {
+                    const currentProgress = Array.from(checkboxes).map(cb => cb.checked);
+                    localStorage.setItem(progressStorageKey, JSON.stringify(currentProgress));
+                } catch (e) {
+                    console.error("Could not save progress to localStorage.", e);
+                }
+            };
+
+
+            const loadProgress = () => {
+                try {
+                    const savedProgress = localStorage.getItem(progressStorageKey);
+                    const progressArray = savedProgress ? JSON.parse(savedProgress) : [false, false, false, false, false];
+                    updateUIWithProgress(progressArray);
+                } catch (e) {
+                    console.error("Could not load progress from localStorage.", e);
+                    const defaultProgress = [false, false, false, false, false];
+                    updateUIWithProgress(defaultProgress);
+                }
+            };
+            
+            // Main execution flow
+            setupUI();
+            setupChart();
+            loadProgress();
+
+
+            checklist.addEventListener('change', saveProgress);
+        });
+    </script>
+</body>
+</html>
